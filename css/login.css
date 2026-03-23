@@ -1,0 +1,374 @@
+/* ========== 登录页面样式 ========== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #FAFAF8 0%, #FDF0F1 100%);
+    position: relative;
+}
+
+/* 品牌装饰 */
+.brand-decoration {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.brand-title {
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    position: relative;
+    display: inline-block;
+}
+
+.brand-title::before,
+.brand-title::after {
+    content: "❀";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-color);
+    font-size: 1rem;
+}
+
+.brand-title::before {
+    left: -35px;
+}
+
+.brand-title::after {
+    right: -35px;
+}
+
+.brand-subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    letter-spacing: 6px;
+    margin-top: 10px;
+}
+
+/* 登录卡片 */
+.login-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 50px 40px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--accent-color);
+    animation: slideUp 0.6s ease-out;
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.login-header h1 i {
+    color: var(--accent-color);
+}
+
+.login-header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* 登录表单 */
+.login-form {
+    margin-bottom: 30px;
+}
+
+.password-input {
+    position: relative;
+    margin-bottom: 5px;
+}
+
+.password-input input {
+    width: 100%;
+    padding: 14px 50px 14px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #FCFCFC;
+}
+
+.password-input input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+.toggle-password.active i::before {
+    content: "\f070"; /* fa-eye-slash */
+}
+
+/* 按钮样式 */
+.btn-block {
+    width: 100%;
+    display: block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: #2D4A36;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(58, 95, 69, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* 使用说明 */
+.login-tips {
+    background: #F9F9F9;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.login-tips h3 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-tips h3 i {
+    color: var(--accent-color);
+}
+
+.login-tips ul {
+    padding-left: 20px;
+}
+
+.login-tips li {
+    margin-bottom: 8px;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.login-tips li::marker {
+    color: var(--accent-color);
+}
+
+/* 装饰元素 */
+.decoration-corner {
+    position: absolute;
+    font-size: 1.8rem;
+    color: rgba(212, 165, 116, 0.3);
+    z-index: 1;
+}
+
+.decoration-corner.left-top {
+    top: 20px;
+    left: 20px;
+}
+
+.decoration-corner.right-bottom {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* 底部信息 */
+.login-footer {
+    margin-top: 40px;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+.login-footer p {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 错误状态 */
+.input-error {
+    border-color: #FF5252 !important;
+    background-color: #FFF5F5 !important;
+}
+
+.error-message {
+    color: #FF5252;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 20px 15px;
+    }
+
+    .login-card {
+        padding: 30px 25px;
+    }
+
+    .brand-title {
+        font-size: 2.2rem;
+    }
+
+    .brand-title::before,
+    .brand-title::after {
+        font-size: 0.8rem;
+    }
+
+    .brand-title::before {
+        left: -25px;
+    }
+
+    .brand-title::after {
+        right: -25px;
+    }
+
+    .brand-subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 4px;
+    }
+
+    .login-header h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* 加载状态 */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* 忘记密码链接样式 */
+.forgot-password {
+    margin-top: 10px;
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.forgot-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.forgot-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+    background-color: rgba(58, 95, 69, 0.05);
+}
+
+.forgot-link i {
+    font-size: 0.8rem;
+}

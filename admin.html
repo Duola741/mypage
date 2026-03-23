@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 花间夫人</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <div class="header-top">
+                <h1><i class="fas fa-cog"></i> 后台管理系统</h1>
+                <div class="header-buttons">
+                    <button class="change-password-btn" onclick="changePassword()">
+                        <i class="fas fa-key"></i> 修改密码
+                    </button>
+                    <button class="reset-password-btn" onclick="resetPassword()">
+                        <i class="fas fa-redo"></i> 重置密码
+                    </button>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> 退出登录
+                    </button>
+                </div>
+            </div>
+            <p class="subtitle">配置页面内容与二维码</p>
+        </div>
+
+        <div class="admin-content">
+            <!-- 品牌信息 -->
+            <section class="config-section">
+                <h2><i class="fas fa-store"></i> 品牌信息</h2>
+                <div class="form-group">
+                    <label>品牌名称</label>
+                    <input type="text" id="brand-title" placeholder="例如：花间夫人">
+                </div>
+                <div class="form-group">
+                    <label>副标题</label>
+                    <input type="text" id="brand-subtitle" placeholder="例如：闺阁养生 · 雅致生活">
+                </div>
+            </section>
+
+            <!-- 横幅信息 -->
+            <section class="config-section">
+                <h2><i class="fas fa-flag"></i> 横幅信息</h2>
+                <div class="form-group">
+                    <label>活动标题</label>
+                    <input type="text" id="banner-title" placeholder="例如：春季养生好礼">
+                </div>
+                <div class="form-group">
+                    <label>活动副标题</label>
+                    <input type="text" id="banner-subtitle" placeholder="例如：扫码加微信，领取专属福利">
+                </div>
+            </section>
+
+            <!-- 二维码设置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-qrcode"></i> 二维码设置</h2>
+                <div class="form-group">
+                    <label>上传二维码图片</label>
+                    <div class="upload-area" id="upload-area">
+                        <input type="file" id="qr-file-input" accept="image/*" style="display: none;" onchange="handleQrUpload(event)">
+                        <div class="upload-placeholder" id="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽上传二维码图片</p>
+                            <small>支持 PNG、JPG 格式，建议 400x400 像素</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>二维码标题</label>
+                    <input type="text" id="qr-title" placeholder="例如：扫码加微信">
+                </div>
+                <div class="form-group">
+                    <label>二维码副标题</label>
+                    <input type="text" id="qr-subtitle" placeholder="例如：领取专属福利">
+                </div>
+                <div class="qr-preview">
+                    <img id="qr-preview-img" src="" alt="二维码预览">
+                    <button type="button" class="btn-remove-qr" id="btn-remove-qr" onclick="removeQrCode()" style="display: none;">
+                        <i class="fas fa-trash"></i> 移除二维码
+                    </button>
+                </div>
+            </section>
+
+            <!-- Gile图片设置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-image"></i> Gile图片设置</h2>
+                <div class="form-group">
+                    <label>上传Gile图片</label>
+                    <div class="upload-area" id="gile-upload-area">
+                        <input type="file" id="gile-file-input" accept="image/*" style="display: none;" onchange="handleGileUpload(event)">
+                        <div class="upload-placeholder" id="gile-upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽上传Gile图片</p>
+                            <small>支持 PNG、JPG 格式，建议图片宽度适合展示</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gile图片路径</label>
+                    <input type="text" id="gile-url" placeholder="gile.jpg">
+                    <small class="help-text">默认使用根目录下的 gile.jpg 文件</small>
+                </div>
+                <div class="form-group">
+                    <label>Gile图片描述</label>
+                    <input type="text" id="gile-description" placeholder="例如：养生功法展示">
+                </div>
+                <div class="gile-preview">
+                    <img id="gile-preview-img" src="" alt="Gile图片预览">
+                    <button type="button" class="btn-remove-gile" id="btn-remove-gile" onclick="removeGileImage()" style="display: none;">
+                        <i class="fas fa-trash"></i> 移除Gile图片
+                    </button>
+                </div>
+            </section>
+
+            <!-- 品牌故事 -->
+            <section class="config-section">
+                <h2><i class="fas fa-book-open"></i> 品牌故事</h2>
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="story-title" placeholder="例如：花间夫人 · 闺阁养生">
+                </div>
+                <div class="form-group">
+                    <label>内容</label>
+                    <textarea id="story-text" rows="4" placeholder="品牌介绍内容..."></textarea>
+                </div>
+            </section>
+
+            <!-- 底部信息 -->
+            <section class="config-section">
+                <h2><i class="fas fa-info-circle"></i> 底部信息</h2>
+                <div class="form-group">
+                    <label>版权信息</label>
+                    <input type="text" id="footer-copyright" placeholder="© 2024 花间夫人 · 闺阁养生">
+                </div>
+            </section>
+
+            <!-- 操作按钮 -->
+            <div class="actions">
+                <button type="button" class="btn btn-primary" onclick="exportConfig()">
+                    <i class="fas fa-download"></i> 导出配置文件
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    <i class="fas fa-undo"></i> 重置
+                </button>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="instructions">
+            <h3><i class="fas fa-question-circle"></i> 使用说明</h3>
+            <ol>
+                <li>在上方编辑页面内容</li>
+                <li>直接点击上传区域或拖拽上传新的二维码图片</li>
+                <li>点击"导出配置文件"下载新的 config.json</li>
+                <li>在 GitHub 中用新文件替换旧的 config.json</li>
+                <li>等待 GitHub Pages 自动更新（约1-2分钟）</li>
+                <li><strong>重要</strong>：请确保通过 <code>http://localhost:8080/</code> 访问后台，否则密码功能可能失效</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

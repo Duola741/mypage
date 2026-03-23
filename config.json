@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "title": "花间夫人",
+    "subtitle": "闺阁养生 · 雅致生活"
+  },
+  "banner": {
+    "title": "春季养生好礼",
+    "subtitle": "扫码加微信，领取专属福利"
+  },
+  "gileImage": {
+    "url": "gile.jpg",
+    "description": "传统养生功法演示"
+  },
+  "story": {
+    "title": "花间夫人 · 闺阁养生",
+    "text": "传承千年养生智慧，融合现代科技手法。我们专注于女性身心健康，打造私密的闺阁养生空间。每一款产品都源自天然草本，每一次服务都倾注匠心。"
+  },
+  "qrCode": {
+    "url": "assets/qr-code.png",
+    "title": "扫码加微信",
+    "subtitle": "领取专属福利"
+  },
+  "footer": {
+    "copyright": "© 2024 花间夫人 · 闺阁养生"
+  }
+}

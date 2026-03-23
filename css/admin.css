@@ -1,0 +1,475 @@
+/* ========== 后台管理样式 ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #3A5F45;
+    --accent-color: #D4A574;
+    --bg-color: #FAFAF8;
+    --white: #FFFFFF;
+    --border-color: #E0E0E0;
+    --text-color: #2C2C2C;
+    --text-light: #666666;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.admin-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.admin-header {
+    margin-bottom: 40px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.admin-header h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.change-password-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.change-password-btn:hover {
+    background-color: rgba(58, 95, 69, 0.05);
+    border-color: var(--primary-color);
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logout-btn:hover {
+    background-color: #FFF5F5;
+    color: var(--primary-color);
+    border-color: var(--accent-color);
+}
+
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.admin-content {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.config-section {
+    padding: 25px 0;
+    border-bottom: 1px solid #F5F5F5;
+}
+
+.config-section:last-child {
+    border-bottom: none;
+}
+
+.config-section h2 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.config-section h2 i {
+    color: var(--accent-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.help-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.help-text code {
+    background: #F5F5F5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.activity-item {
+    background: #F9F9F9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.activity-item .remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #FF5252;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.activity-item .remove-btn:hover {
+    background: #D32F2F;
+}
+
+.activity-item .form-group {
+    margin-bottom: 15px;
+}
+
+.activity-item .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.qr-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.qr-preview img {
+    max-width: 200px;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.btn-remove-qr {
+    display: none;
+    margin-top: 10px;
+    background-color: #FF5252;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.btn-remove-qr:hover {
+    background-color: #D32F2F;
+}
+
+.gile-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.gile-preview img {
+    max-width: 300px;
+    height: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.btn-remove-gile {
+    display: none;
+    margin-top: 10px;
+    background-color: #FF5252;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.btn-remove-gile:hover {
+    background-color: #D32F2F;
+}
+
+/* 上传区域样式 */
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background-color: transparent;
+}
+
+.upload-area:hover {
+    border-color: var(--accent-color);
+    background-color: #FDF0F1;
+}
+
+.upload-placeholder {
+    display: block;
+}
+
+.upload-placeholder i {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.upload-placeholder p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.upload-placeholder small {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2D4A36;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #F5F5F5;
+}
+
+.instructions {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.instructions h3 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructions h3 i {
+    color: var(--accent-color);
+}
+
+.instructions ol {
+    padding-left: 25px;
+}
+
+.instructions li {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.instructions li::marker {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.instructions code {
+    background: #F5F5F5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .admin-container {
+        padding: 20px 15px;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .header-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .change-password-btn,
+    .logout-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .admin-header h1 {
+        font-size: 1.7rem;
+    }
+}
+
+/* 忘记密码链接样式 */
+.forgot-password {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.forgot-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.forgot-link i {
+    font-size: 0.8rem;
+}
+
+/* 重置密码按钮样式 */
+.reset-password-btn {
+    background-color: #f8f9fa;
+    color: var(--text-color);
+    border: 1px solid #dee2e6;
+}
+
+.reset-password-btn:hover {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+/* 修改密码按钮样式 */
+.change-password-btn {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.change-password-btn:hover {
+    background-color: #c08e5c;
+}

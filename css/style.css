@@ -1,0 +1,639 @@
+/* ========== 国风清雅样式 ========== */
+
+/* 基础重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 国风配色 */
+    --color-bg: #FAFAF8;          /* 米白背景 */
+    --color-primary: #3A5F45;     /* 墨绿 */
+    --color-accent: #D4A574;      /* 古铜金 */
+    --color-pink: #FDF0F1;        /* 淡粉 */
+    --color-rose: #E8B4B8;        /* 蔷薇色 */
+    --color-text: #2C2C2C;        /* 深灰文字 */
+    --color-text-light: #666666;  /* 浅灰文字 */
+    --color-white: #FFFFFF;
+
+    /* 字体 */
+    --font-title: "STKaiti", "KaiTi", "楷体", serif;
+    --font-body: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.8;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* 顶部装饰 */
+.top-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(250, 250, 248, 0.95), transparent);
+}
+
+.cloud-pattern {
+    width: 100%;
+    height: 25px;
+    margin-top: 15px;
+}
+
+/* 主容器 */
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 60px 20px 30px;
+}
+
+/* 标题区域 */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-title {
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+    position: relative;
+    display: inline-block;
+}
+
+.brand-title::before,
+.brand-title::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-accent);
+    font-size: 0.8rem;
+}
+
+.brand-title::before {
+    left: -25px;
+}
+
+.brand-title::after {
+    right: -25px;
+}
+
+.brand-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    letter-spacing: 6px;
+}
+
+/* 活动横幅 */
+.banner {
+    background: linear-gradient(135deg, var(--color-pink) 0%, #FFF5F5 100%);
+    border-radius: 18px;
+    padding: 35px 25px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-title {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+}
+
+.banner-subtitle {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+.flower-corner {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.3;
+}
+
+.flower-corner.left {
+    top: -10px;
+    left: 15px;
+}
+
+.flower-corner.right {
+    bottom: -10px;
+    right: 15px;
+}
+
+
+
+/* 品牌故事 */
+.story {
+    background: linear-gradient(to right, var(--color-pink), #FFF5F5, var(--color-pink));
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.story::before,
+.story::after {
+    content: "❀";
+    position: absolute;
+    color: var(--color-rose);
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+.story::before {
+    top: 10px;
+    left: 15px;
+}
+
+.story::after {
+    bottom: 10px;
+    right: 15px;
+}
+
+.story-title {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+    letter-spacing: 3px;
+}
+
+.story-content p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* 二维码区域 */
+.qr-section {
+    margin-bottom: 30px;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+}
+
+.qr-frame {
+    background: var(--color-white);
+    border: 4px solid var(--color-accent);
+    border-radius: 24px;
+    padding: 35px 30px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(212, 165, 116, 0.3);
+    position: relative;
+}
+
+.qr-frame::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.qr-title {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.qr-subtitle {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.qr-wrapper {
+    width: 350px;
+    height: 350px;
+    margin: 0 auto 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #F5F5F5;
+    border: 3px solid var(--color-accent);
+}
+
+.qr-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.qr-tip {
+    font-size: 0.8rem;
+    color: var(--color-accent);
+    letter-spacing: 1px;
+}
+
+
+/* Gile图片区域 */
+.gile-section {
+    margin-bottom: 30px;
+}
+
+.gile-container {
+    display: flex;
+    justify-content: center;
+}
+
+.gile-frame {
+    background: var(--color-white);
+    border: 2px solid var(--color-accent);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(212, 165, 116, 0.15);
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+}
+
+.gile-frame::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid rgba(212, 165, 116, 0.3);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.gile-title {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+}
+
+.gile-wrapper {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F5F5F5;
+    border: 1px solid #E0E0E0;
+}
+
+.gile-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.gile-description {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+}
+
+/* 文字与图片组合区域 */
+.content-section {
+    margin-bottom: 30px;
+}
+
+.content-container {
+    position: relative;
+    background: var(--color-white);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid var(--color-pink);
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 140px auto 0;
+    position: relative;
+    z-index: 3;
+}
+
+.image-content {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: auto;
+    z-index: 2;
+}
+
+
+.content-desc {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    line-height: 1.8;
+    margin: 0;
+    padding: 15px;
+    background: rgba(212, 165, 116, 0.1);
+    border-radius: 12px;
+    border: 2px solid var(--color-accent);
+    text-align: center;
+    font-weight: 500;
+}
+
+
+/* 调整组合区域内的图片样式 */
+.content-section .gile-frame {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.content-section .gile-frame::before {
+    display: none;
+}
+
+.content-section .gile-wrapper {
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--color-accent);
+    background: #F5F5F5;
+    margin: 0;
+}
+
+.content-section .gile-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+.content-section .gile-description {
+    font-size: 0.8rem;
+    color: #777;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.avatar-name {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    font-weight: bold;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+/* 底部 */
+.footer {
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.footer-decoration {
+    margin-bottom: 12px;
+}
+
+.wave-pattern {
+    width: 100%;
+    height: 25px;
+}
+
+.footer-text {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .container {
+        padding: 45px 15px 20px;
+    }
+
+    .brand-title {
+        font-size: 1.8rem;
+    }
+
+    .banner-title {
+        font-size: 1.3rem;
+    }
+
+    .banner {
+        padding: 25px 20px;
+        margin-bottom: 25px;
+    }
+
+    .qr-wrapper {
+        width: 300px;
+        height: 300px;
+    }
+
+    .qr-frame {
+        padding: 30px 25px;
+    }
+
+    .gile-frame {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .gile-title {
+        font-size: 1.1rem;
+    }
+
+    .gile-wrapper {
+        max-width: 100%;
+    }
+
+    .story {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .story-title {
+        font-size: 1.1rem;
+    }
+
+    .story-content p {
+        font-size: 0.85rem;
+    }
+
+
+    /* 响应式：文字与图片组合区域 */
+    .content-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        min-height: 200px;
+        padding-top: 60px; /* 为右上角头像留出空间 */
+    }
+
+    .image-content {
+        position: absolute;
+        top: 15px;
+        left: 10px;
+        right: auto;
+        width: auto;
+        z-index: 2;
+    }
+
+    .content-section .gile-wrapper {
+        width: 120px;
+        height: 120px;
+        margin: 0;
+    }
+
+    .avatar-name {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+    }
+
+    .content-section .gile-frame {
+        gap: 20px;
+    }
+
+    .content-section .gile-wrapper img {
+        object-position: center 40%;
+    }
+
+    /* 减少间距确保一页显示 */
+    .container {
+        padding: 30px 10px 10px;
+    }
+
+    .brand-title {
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+    }
+
+    .brand-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+    }
+
+    .banner {
+        margin-bottom: 15px;
+        padding: 18px 15px;
+    }
+
+    .banner-title {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+    }
+
+    .banner-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .qr-section {
+        margin-top: 40px;
+        margin-bottom: 15px;
+    }
+
+    .content-section {
+        margin-bottom: 15px;
+    }
+
+    .content-container {
+        padding: 18px;
+        gap: 15px;
+    }
+
+
+    .content-desc {
+        font-size: 1rem;
+        padding: 12px;
+        margin: 0;
+    }
+
+
+    .qr-wrapper {
+        width: 250px;
+        height: 250px;
+    }
+
+    .qr-frame {
+        padding: 25px 20px;
+    }
+
+    .qr-title {
+        font-size: 1.2rem;
+    }
+
+    .qr-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .footer {
+        padding: 12px 15px;
+    }
+
+    .footer-text {
+        font-size: 0.75rem;
+    }
+
+    .text-content {
+        margin-top: 130px;
+        position: relative;
+        z-index: 3;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container > * {
+    animation: fadeIn 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+.container > *:nth-child(1) { animation-delay: 0.05s; }
+.container > *:nth-child(2) { animation-delay: 0.1s; }
+.container > *:nth-child(3) { animation-delay: 0.15s; }
+.container > *:nth-child(4) { animation-delay: 0.2s; }
+.container > *:nth-child(5) { animation-delay: 0.25s; }
+.container > *:nth-child(6) { animation-delay: 0.3s; }
